@@ -10,6 +10,10 @@ client = MongoClient(MONGO_URI)
 db = client["collegeDB"]
 collection = db["students"]
 
+@app.route('/todo')
+def todo():
+    return render_template('todo.html')
+
 @app.route('/')
 def home():
     return render_template('form.html')
@@ -25,7 +29,6 @@ def submit():
         collection.insert_one(data)
 
         return redirect(url_for('success'))
-
     except Exception as e:
         return render_template('form.html', error=str(e))
 
