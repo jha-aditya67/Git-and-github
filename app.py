@@ -9,6 +9,7 @@ client = MongoClient(MONGO_URI)
 
 db = client["collegeDB"]
 collection = db["students"]
+todo_collection = db["todoitems"]
 
 @app.route('/todo')
 def todo():
@@ -35,6 +36,21 @@ def submit():
 @app.route('/success')
 def success():
     return render_template('success.html')
+
+@app.route('/submittodoitem', methods=['POST'])
+def submit_todo_item():
+    try:
+        item = {
+            "itemName": request.form['itemName'],
+            "itemDescription": request.form['itemDescription']
+        }
+
+        todo_collection.insert_one(item)
+
+        return "To-Do Item Stored Successfully"
+
+    except Exception as e:
+        return str(e), 500
 
 if __name__ == '__main__':
     app.run(debug=True)
